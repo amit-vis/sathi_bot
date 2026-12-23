@@ -6,6 +6,8 @@ async function handler(req: NextRequest, { params }: { params: Promise<{ path: s
     const rt = req.cookies.get("rt")?.value;
     const authHeader = req.headers.get("authorization");
 
+    const searchParams = req.nextUrl.searchParams.toString();
+
     const headers: Record<string, string> = {
         "Content-Type": "application/json",
     };
@@ -22,7 +24,11 @@ async function handler(req: NextRequest, { params }: { params: Promise<{ path: s
         if (body) fetchOptions.body = body;
     }
 
-    const res = await fetch(`${process.env.BACKEND_URL}/${backendPath}`, fetchOptions);
+        const backendUrl = searchParams 
+        ? `${process.env.BACKEND_URL}/${backendPath}?${searchParams}`
+        : `${process.env.BACKEND_URL}/${backendPath}`;
+
+    const res = await fetch(backendUrl, fetchOptions);
     const data = await res.json();
 
     const response = NextResponse.json(data, { status: res.status });

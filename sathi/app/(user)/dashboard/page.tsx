@@ -33,6 +33,7 @@ export default function DashboardPage() {
   const fetchDocuments = useCallback(async (
     page: number,
     currentFilters?: typeof filters
+    
   ) => {
     setLoading(true);
     try {
@@ -45,6 +46,7 @@ export default function DashboardPage() {
 
       // 👇 sidebar se type aaye toh woh use karo, nahi toh filter bar se
       if (activeType) {
+        console.log("here is activeType", activeType)
         params.append("documentType", activeType);
       } else if (appliedFilters.documentType) {
         params.append("documentType", appliedFilters.documentType);

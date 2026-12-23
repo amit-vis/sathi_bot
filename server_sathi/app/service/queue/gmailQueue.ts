@@ -3,7 +3,8 @@ import { redisConfig, connection2 } from "./gmailQueueExtracter.js";
 import { accountDeleteMail, onboardMail, sendOTPResponse } from "../../config/nodemailer.js";
 
 export const sendOTPackGmailQueue = new Queue("mail_trigger", {
-  connection: connection2 as any,
+  // connection: connection2 as any,
+  connection: redisConfig,
   defaultJobOptions: {
     attempts: 3,
     backoff: {
@@ -29,7 +30,8 @@ const worker = new Worker(
     }
   },
   {
-    connection: connection2 as any,
+    // connection: connection2 as any,
+    connection: redisConfig,
     concurrency: 5,
     drainDelay: 60
   }

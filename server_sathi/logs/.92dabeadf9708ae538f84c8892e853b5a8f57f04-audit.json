@@ -49,6 +49,11 @@
             "date": 1788794723975,
             "name": "logs\\error-2026-09-07.log",
             "hash": "c8711330c46c8741a6854909539bf2f7c50685edbc49bb942e55d772a50dab47"
+        },
+        {
+            "date": 1789996807769,
+            "name": "logs\\error-2026-09-21.log",
+            "hash": "973006e5da4d907c2e2bafad2f672df4162ea4086895b85b39abb1dd7600d27e"
         }
     ],
     "hashType": "sha256"

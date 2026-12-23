@@ -8,7 +8,8 @@ import { upsertDocument } from "../../model/document.js";
 import { createCredit, getSubscriptionUserWise } from "../../model/subscription.js";
 import logger from "../../utils/logger.js";
 export const msQueue = new Queue("ms_extracted", {
-    connection: connection2,
+    // connection: connection2,
+    connection: redisConfig,
     defaultJobOptions: {
         attempts: 3,
         backoff: {
@@ -160,6 +161,7 @@ new Worker("ms_extracted", async (job) => {
         }
     }
 }, {
-    connection: connection2
+    // connection: connection2
+    connection: redisConfig
 });
 //# sourceMappingURL=msQueueExtract.js.map

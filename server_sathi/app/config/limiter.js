@@ -1,8 +1,9 @@
 import rateLimit from "express-rate-limit";
 import { RedisStore } from "rate-limit-redis";
-import { connection2 } from "../service/queue/gmailQueueExtracter.js";
+import { connection2, redisConfig } from "../service/queue/gmailQueueExtracter.js";
 import { Redis } from "ioredis";
-const client = new Redis(process.env?.REDIS_URL);
+// const client = new Redis(process.env?.REDIS_URL);
+const client = new Redis(redisConfig);
 const store = (prefix) => new RedisStore({
     sendCommand: ((...args) => client.call(...args)),
     prefix

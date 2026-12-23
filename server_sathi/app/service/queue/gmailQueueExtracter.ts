@@ -25,7 +25,8 @@ maxRetriesPerRequest: null,
 })
 
 export const gemailQueue = new Queue("extracted_data", {
-    connection: connection2 as any,
+    // connection: connection2 as any,
+    connection: redisConfig,
     defaultJobOptions: {
         attempts: 3,
         backoff: {
@@ -191,7 +192,8 @@ new Worker("extracted_data", async (job: any) => {
 
 
 }, {
-    connection:connection2 as any,
+    // connection:connection2 as any,
+    connection: redisConfig,
     drainDelay: 60
 })
 

@@ -4,12 +4,17 @@ dns.setDefaultResultOrder('ipv4first');
 import nodemailer from 'nodemailer';
 
 const transporter = nodemailer.createTransport({
-    host: 'mail.smtp2go.com',
+    // host: 'mail.smtp2go.com',
+    // port: 2525,
+    // secure: false,
+    service: 'gmail',
+    host: 'smtp.gmail.com', // Optional: host aur port define karna stable rehta hai
     port: 2525,
-    secure: false,
     auth: {
-        user: process.env.SMTP2GO_USER,  // SMTP username (email jaisa hota hai)
-        pass: process.env.SMTP2GO_PASS,  // SMTP password ya API key
+        // user: process.env.SMTP2GO_USER,  // SMTP username (email jaisa hota hai)
+        // pass: process.env.SMTP2GO_PASS,  // SMTP password ya API key
+          user: process.env.EMAIL_USER,
+        pass: process.env.PASSKEY,
     },
 });
 // const transporter = nodemailer.createTransport({

@@ -22,7 +22,8 @@ export const connection2 = new Redis(process.env.REDIS_URL, {
     lazyConnect: true,
 });
 export const gemailQueue = new Queue("extracted_data", {
-    connection: connection2,
+    // connection: connection2,
+    connection: redisConfig,
     defaultJobOptions: {
         attempts: 3,
         backoff: {
@@ -168,6 +169,7 @@ new Worker("extracted_data", async (job) => {
         }
     }
 }, {
-    connection: connection2
+    // connection: connection2,
+    connection:redisConfig
 });
 //# sourceMappingURL=gmailQueueExtracter.js.map

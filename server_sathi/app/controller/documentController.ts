@@ -24,6 +24,7 @@ export const getUserDocumentController = async (req: any, res: any) => {
     };
 
     const { docRows, total } = await getDocumentByUserId(req.user.id, page, limit, filters);
+    console.log("here log docRows", docRows, total, req.query.documentType)
 
     return res.status(200).json({
       message: "Document data fetched successfully!",

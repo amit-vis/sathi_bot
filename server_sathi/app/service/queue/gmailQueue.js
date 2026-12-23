@@ -2,7 +2,8 @@ import { Queue, Worker } from "bullmq";
 import { redisConfig, connection2 } from "./gmailQueueExtracter.js";
 import { accountDeleteMail, onboardMail, sendOTPResponse } from "../../config/nodemailer.js";
 export const sendOTPackGmailQueue = new Queue("mail_trigger", {
-    connection: connection2,
+    // connection: connection2,
+    connection: redisConfig,
     defaultJobOptions: {
         attempts: 3,
         backoff: {
@@ -25,7 +26,8 @@ const worker = new Worker("mail_trigger", async (job) => {
         await accountDeleteMail(to, userName);
     }
 }, {
-    connection: connection2,
+    // connection: connection2,
+    connection: redisConfig,
     concurrency: 5,
 });
 worker.on("completed", (job) => console.log(`✅ Job done: ${job.id}`));

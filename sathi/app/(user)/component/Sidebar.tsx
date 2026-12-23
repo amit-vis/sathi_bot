@@ -31,6 +31,7 @@ export default function Sidebar({ activeType, onTypeChange }: SidebarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleTypeChange = (type: string | null) => {
+    console.log("here is the", type)
     onTypeChange(type);
     setIsOpen(false); // mobile pe select karte hi band ho jaaye
   };

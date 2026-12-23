@@ -23,11 +23,7 @@ export const createUser = async (userData: any) => {
                 msSubscriptionId: userData?.msSubscriptionId || null,
                 mailType: userData.mailType || null,
                 isEmailVerified: userData?.isEmailVerified || null,
-                userChild:{
-                    create:{
-
-                    }
-                }
+               
             }
         })
         return user
@@ -244,13 +240,7 @@ export const deactivateUser = async (userId: string, reason: string) => {
     return { success: false, message: "Failed to deactivate account" };
   }
 };
- 
-// ─────────────────────────────────────────────
-// Delete Account (Soft Delete — 15 days window)
-// ─────────────────────────────────────────────
-// User DELETE type karke confirm karta hai
-// 15 days ka recovery window milta hai
-// Uske baad cron job permanently delete karega
+
  
 export const deleteUser = async (userId: string, deleteInputText: string) => {
   try {
@@ -300,10 +290,6 @@ export const deleteUser = async (userId: string, deleteInputText: string) => {
   }
 };
  
-// ─────────────────────────────────────────────
-// Reactivate Account (Support/Admin action)
-// ─────────────────────────────────────────────
-// Jab deactivated user contact kare support ko
  
 export const reactivateUser = async (userId: string) => {
   try {
@@ -329,10 +315,6 @@ export const reactivateUser = async (userId: string) => {
   }
 };
  
-// ─────────────────────────────────────────────
-// Recover Deleted Account (15 days ke andar)
-// ─────────────────────────────────────────────
-// Jab deleted user 15 din ke andar contact kare
  
 export const recoverUser = async (userId: string) => {
   try {
@@ -379,10 +361,6 @@ export const recoverUser = async (userId: string) => {
   }
 };
  
-// ─────────────────────────────────────────────
-// Permanent Purge (Cron Job — daily run karo)
-// ─────────────────────────────────────────────
-// 15 days purane deleted accounts ko permanently hata do
  
 export const purgeDeletedUsers = async () => {
   try {

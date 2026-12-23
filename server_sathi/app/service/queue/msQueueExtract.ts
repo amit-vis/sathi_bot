@@ -9,7 +9,8 @@ import { createCredit, getSubscriptionUserWise } from "../../model/subscription.
 import logger from "../../utils/logger.js";
 
 export const msQueue = new Queue("ms_extracted", {
-    connection: connection2 as any,
+    // connection: connection2 as any,
+    connection: redisConfig,
     defaultJobOptions: {
         attempts: 3,
         backoff: {
@@ -166,6 +167,7 @@ new Worker("ms_extracted", async (job: any) => {
     }
 
 }, {
-    connection: connection2 as any,
+    // connection: connection2 as any,
+    connection: redisConfig,
     drainDelay: 60
 })
